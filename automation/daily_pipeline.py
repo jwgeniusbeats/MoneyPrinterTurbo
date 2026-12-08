@@ -45,7 +45,7 @@ MANUAL_REMINDER_FILE = os.path.join(BASE_DIR, "automation", "manual_post_queue.t
 POST_LOG_FILE = os.path.join(BASE_DIR, "automation", "post_log.json")
 LEARNINGS_FILE = os.path.join(BASE_DIR, "automation", "learnings.md")
 INSPIRATION_FILE = os.path.join(BASE_DIR, "automation", "content_inspiration.md")
-VIDEOS_PER_RUN = 3
+VIDEOS_PER_RUN = 1
 # Must match app.models.schema.VideoParams.video_script_prompt's
 # Field(max_length=...) exactly -- see run_batch() for why going over this
 # is a same-day full-batch outage, not a per-entry warning.
@@ -579,7 +579,7 @@ def run_batch(topics: list) -> list:
     return succeeded
 
 
-BACKLOG_REFILL_THRESHOLD = 8  # ~2.5 days of runway at VIDEOS_PER_RUN=3/day
+BACKLOG_REFILL_THRESHOLD = 8  # ~8 days of runway at VIDEOS_PER_RUN=1/day
 BACKLOG_REFILL_COUNT = 10
 # The spoken "Follow for more psychology facts." is added on the end card
 # (see _synthesize_outro_cta), so the script only needs a short teaser as its
@@ -706,12 +706,13 @@ def generate_new_topics(n: int, learnings: str, existing: list, inspiration: str
         "sticks in memory), with the named phenomenon as the explanation. Our best performers on "
         "this channel are exactly this. Avoid broad, overcrowded themes such as imposter "
         "syndrome, placebo, or generic self-improvement; they got near-zero views here."
-        "\n\nExperiment: roughly 1 in 3 topics should instead be about reading other people "
-        "(body language, spotting a lie, what someone really wants, social dynamics), phrased as "
-        "'How to tell if ...' or '3 signs ...' so the title starts with 'How to' or a number. "
-        "6 of our 12 best videos are about other people, not about the viewer's own brain. "
-        "Keep the other 2 in 3 as the recognisable-sensation psychology topics above, and do "
-        "not mix the two styles within one topic."
+        "\n\nRoughly 1 in 3 topics may be about reading other people (body language, what someone "
+        "really wants, social dynamics), but each must be a specific, unusual situation with its own "
+        "distinctive title. Do NOT use the templates '3 signs ...', 'How to tell if ...', 'The secret "
+        "sign someone ...' or 'Why your brain ...': this channel posted hundreds of near-identical "
+        "titles like these and most got under 20 views. No two titles may share the same opening "
+        "words or sentence shape. Keep the other 2 in 3 as the recognisable-sensation "
+        "psychology topics above, and do not mix the two styles within one topic."
         + f"\n\nReply with exactly {n} lines, one topic per line, no numbering, no extra text."
     )
     # No str.format() over the assembled prompt: it embeds topics, learnings and
