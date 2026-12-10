@@ -601,7 +601,12 @@ SCRIPT_STYLE_SUFFIX = (
     "described as a recognisable moment or scene (e.g. a familiar room suddenly "
     "feeling foreign), not an abstract statement about the mind, with no "
     "greeting and no 'did you know', 'have you ever wondered' or 'in this video'. "
-    "Open a loop in the first two sentences and pay it off in the last third. "
+    "Structure it as a story loop: (1) stakes: make the viewer care, something "
+    "personally at risk for them; (2) big question: within the first two sentences "
+    "give just enough context that one clear question forms, and do not answer it yet; "
+    "(3) head fake: around the middle, let them expect the obvious answer A, then "
+    "snap to the real, less obvious B; (4) re-hook: pay off the question in the last "
+    "third, then open one new small question in the final sentence. "
     "Keep sentences under 14 words, one idea each, no filler. "
     "Where it fits, let the final sentence echo the opening line."
 )
@@ -950,6 +955,9 @@ def main():
         # First sentence of the script, so later analysis can compare actual
         # openers against retention instead of only the title-based hook_type.
         log_entry["opening_line"] = (script or "").strip().split(". ")[0][:160]
+        # Marks scripts written with the 4-step story-loop prompt, so retention
+        # can later be compared against the older single-loop prompt.
+        log_entry["script_style"] = "story-loop-v1"
         caption = meta.get("caption") or script
         hashtags_list = meta.get("hashtags") or []
         hashtags = " ".join(hashtags_list)
