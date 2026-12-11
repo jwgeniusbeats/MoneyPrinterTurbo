@@ -596,7 +596,7 @@ CLOSING_TEASER_INSTRUCTION = (
 # model satisfied with generic openers ("Did you know...", "Have you ever
 # wondered..."). This spells out what the first sentence must do instead.
 SCRIPT_STYLE_SUFFIX = (
-    " Write 70-90 words. The first sentence decides everything: at most 12 words, "
+    " Write 75-85 words in total and never more than 90, so keep every step to one or two short sentences. The first sentence decides everything: at most 12 words, "
     "a concrete, specific claim or tension about the viewer's own life, "
     "described as a recognisable moment or scene (e.g. a familiar room suddenly "
     "feeling foreign), not an abstract statement about the mind, with no "
@@ -606,7 +606,8 @@ SCRIPT_STYLE_SUFFIX = (
     "give just enough context that one clear question forms, and do not answer it yet; "
     "(3) head fake: around the middle, let them expect the obvious answer A, then "
     "snap to the real, less obvious B; (4) re-hook: pay off the question in the last "
-    "third, then open one new small question in the final sentence. "
+    "third, then make the closing teaser sentence a new small question that opens "
+    "the next loop. Never name the steps aloud (no 'stakes', 'head fake', 'big question'). "
     "Keep sentences under 14 words, one idea each, no filler. "
     "Where it fits, let the final sentence echo the opening line."
 )
